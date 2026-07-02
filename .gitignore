@@ -1,0 +1,8 @@
+__pycache__/
+data/
+models/
+*.png
+*.pyc
+.venv/
+skills/
+examples/**/release_notes.md

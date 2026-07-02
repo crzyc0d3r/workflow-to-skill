@@ -1,0 +1,12 @@
+feat: add CSV export to the reports page
+fix: handle empty search queries without crashing
+feat(auth): support hardware security keys at login
+perf: cache dashboard aggregates for 5 minutes
+docs: document the webhook retry policy
+fix: correct rounding of totals in invoices over 1M
+refactor: split the billing module into invoicing and payments
+chore: bump linter and reformat the codebase
+feat: allow admins to schedule weekly summary emails
+test: add regression tests for timezone handling
+Merge branch 'hotfix/invoice-rounding'
+fix(api): return 429 with Retry-After on rate limits

@@ -1,0 +1,38 @@
+{
+  "name": "release-notes",
+  "description": "Convert a raw commit log into grouped, human-readable release notes. Use when someone asks for release notes or a changelog summary from a list of commit messages.",
+  "inputs": [
+    {
+      "name": "COMMITS_FILE",
+      "description": "Text file with one commit message per line",
+      "default": "input/commits.txt"
+    },
+    {
+      "name": "NOTES_FILE",
+      "description": "Where the drafted release notes are written",
+      "default": "release_notes.md"
+    }
+  ],
+  "resources": ["input/commits.txt"],
+  "steps": [
+    {
+      "id": "inspect",
+      "kind": "shell",
+      "description": "Sanity-check the commit log before processing.",
+      "run": "python scripts/inspect_log.py ${COMMITS_FILE}"
+    },
+    {
+      "id": "draft",
+      "kind": "python",
+      "description": "Group commits by conventional-commit prefix and draft the notes.",
+      "script": "scripts/draft_notes.py",
+      "args": ["${COMMITS_FILE}", "${NOTES_FILE}"]
+    },
+    {
+      "id": "polish",
+      "kind": "prompt",
+      "description": "Editing pass that needs judgment.",
+      "instruction": "Open the generated notes file, rewrite each bullet as a user-facing sentence, and move any breaking changes into a highlighted section at the top."
+    }
+  ]
+}
