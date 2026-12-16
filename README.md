@@ -1,4 +1,4 @@
-# workflow-to-skill
+# Turn a workflow into an agent skill
 
 Turn any step-based workflow into an agent's skill.
 
@@ -44,15 +44,7 @@ already-built skills at runtime, see a skill loader instead.
 
 ## Pipeline
 
-```mermaid
-flowchart LR
-    A[workflow.json<br/>inputs + steps] --> B[validate]
-    B --> C[run locally<br/>shell + python steps]
-    C -->|works| D[build]
-    D --> E[skill package<br/>SKILL.md + scripts/ + data]
-    E --> F[agent runtime<br/>loads by description,<br/>follows steps,<br/>handles prompt steps]
-    C -->|fails| A
-```
+![Turn a workflow into an agent skill · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
