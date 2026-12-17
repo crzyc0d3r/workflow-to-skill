@@ -1,43 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="357" height="810" viewBox="0 0 357 810" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="599" height="1037" viewBox="0 0 599 1037" role="img" aria-labelledby="title description">
   <title id="title">Turn a workflow into an agent skill · Architecture and data flow</title>
   <desc id="description">workflow.json inputs + steps → validate. validate → run locally shell + python steps. run locally shell + python steps → build (works). build → skill package SKILL.md + scripts/ + data. skill package SKILL.md + scripts/ + data → agent runtime loads by description, follows steps, handles prompt steps. run locally shell + python steps → workflow.json inputs + steps (fails).</desc>
   <style>
-    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
-    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
-    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
-    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
-    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
-    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
-    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
-    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
-    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
-    @media(prefers-color-scheme:dark){
-      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
-      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
-    }
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; font-weight: 700; letter-spacing: -.3px; }
+    .hero { fill: currentColor; font-weight: 700; letter-spacing: -.6px; }
+    .detail { fill: #c0cfe2; font-weight: 400; letter-spacing: 0; }
+    .inverse { fill: #10213a; }
+    .label { fill: currentColor; font-weight: 600; letter-spacing: 0; }
+    .line,.glyph { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .return { stroke-dasharray: 8 8; }
+    .inverse.detail { fill: #213a5b; }
   </style>
-  <defs>
-    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
-    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
-    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
-    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
-  </defs>
-  <rect x="1" y="1" width="355" height="808" rx="22" class="page"/>
-  <g transform="translate(26 26)">
-    <g class="gray"><path d="M154.18,76.34 C145.04,87.59 134.93,100.05 125.46,111.71" class="edge-bg"/><path d="M154.18,76.34 C145.04,87.59 134.93,100.05 125.46,111.71" class="edge"/><polygon class="arrow" points="128.41,113.79 119.12,119.52 122.82,109.25"/></g>
-    <g class="gray"><path d="M107.38,191.22 C113.1,201.83 119.56,213.83 125.76,225.35" class="edge-bg"/><path d="M107.38,191.22 C113.1,201.83 119.56,213.83 125.76,225.35" class="edge"/><polygon class="arrow" points="128.78,223.34 130.49,234.12 122.43,226.76"/></g>
-    <g class="gray"><path d="M152.5,314.28 C152.5,335.16 152.5,361.42 152.5,383.73" class="edge-bg"/><path d="M152.5,314.28 C152.5,335.16 152.5,361.42 152.5,383.73" class="edge"/><polygon class="arrow" points="156.1,383.5 152.5,393.8 148.89,383.5"/></g>
-    <g class="gray"><path d="M152.5,466.22 C152.5,476.27 152.5,487.55 152.5,498.51" class="edge-bg"/><path d="M152.5,466.22 C152.5,476.27 152.5,487.55 152.5,498.51" class="edge"/><polygon class="arrow" points="156.1,498.35 152.5,508.65 148.89,498.35"/></g>
-    <g class="gray"><path d="M152.5,589.46 C152.5,599.36 152.5,610.41 152.5,621.53" class="edge-bg"/><path d="M152.5,589.46 C152.5,599.36 152.5,610.41 152.5,621.53" class="edge"/><polygon class="arrow" points="156.1,621.35 152.5,631.65 148.89,621.35"/></g>
-    <g class="gray"><path d="M165.09,237.78 C169.45,223.34 173.9,206.56 176.5,191 182.03,157.89 184.04,120.21 184.66,90.65" class="edge-bg"/><path d="M165.09,237.78 C169.45,223.34 173.9,206.56 176.5,191 182.03,157.89 184.04,120.21 184.66,90.65" class="edge"/><polygon class="arrow" points="181.06,90.61 184.81,80.36 188.27,90.71"/></g>
-    <g class="blue"><rect class="node" x="85" y="0" width="199" height="76" rx="14"/><circle class="well" cx="116" cy="38" r="20"/><use xlink:href="#i-file" transform="translate(102.8,24.8) scale(.55)"/><text x="205.5" y="32.5" class="main">workflow.json</text><text x="205.5" y="55.5" class="sub">inputs + steps</text></g>
-    <g class="violet"><rect class="node" x="16.5" y="123" width="146" height="68" rx="14"/><circle class="well" cx="47.5" cy="157" r="20"/><use xlink:href="#i-shield" transform="translate(34.3,143.8) scale(.55)"/><text x="110.5" y="163" class="main">validate</text></g>
-    <g class="blue"><rect class="node" x="26.5" y="238" width="252" height="76" rx="14"/><circle class="well" cx="57.5" cy="276" r="20"/><use xlink:href="#i-code" transform="translate(44.3,262.8) scale(.55)"/><text x="173.5" y="270.5" class="main">run locally</text><text x="173.5" y="293.5" class="sub">shell + python steps</text></g>
-    <g class="green"><rect class="node" x="79.5" y="398" width="146" height="68" rx="14"/><circle class="well" cx="110.5" cy="432" r="20"/><use xlink:href="#i-pen" transform="translate(97.3,418.8) scale(.55)"/><text x="173.5" y="438" class="main">build</text></g>
-    <g class="blue"><rect class="node" x="0" y="513" width="305" height="76" rx="14"/><circle class="well" cx="31" cy="551" r="20"/><use xlink:href="#i-file" transform="translate(17.8,537.8) scale(.55)"/><text x="173.5" y="545.5" class="main">skill package</text><text x="173.5" y="568.5" class="sub">SKILL.md + scripts/ + data</text></g>
-    <g class="ink"><rect class="node" x="20" y="636" width="265" height="122" rx="14"/><circle class="well" cx="51" cy="697" r="20"/><use xlink:href="#i-code" transform="translate(37.8,683.8) scale(.55)"/><text x="173.5" y="668.5" class="main">agent runtime</text><text x="173.5" y="691.5" class="sub">loads by description,</text><text x="173.5" y="714.5" class="sub">follows steps,</text><text x="173.5" y="737.5" class="sub">handles prompt steps</text></g>
-    <g class="gray"><rect class="pill" x="156.5" y="341" width="68" height="30" rx="10"/><text x="190.5" y="361.6" class="badge">works</text></g>
-    <g class="gray"><rect class="pill" x="187.47" y="142" width="53" height="30" rx="10"/><text x="213.97" y="162.6" class="badge">fails</text></g>
+  <rect x="1" y="1" width="597" height="1035" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+    <g transform="translate(31 29)">
+  <g color="#8eb5ff"><path d="M271.36,83.21V88.48Q271.36,102.48 257.36,102.48H234.81Q220.81,102.48 220.81,116.48V121.76" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M271.36,83.21V88.48Q271.36,102.48 257.36,102.48H234.81Q220.81,102.48 220.81,116.48V121.76"/><polygon points="214.41,120.26 220.81,132.26 227.21,120.26" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#57e0cb"><path d="M188.99,208.43V213.03Q188.99,227.03 202.99,227.03H207.34Q221.34,227.03 221.34,241.03V245.63" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M188.99,208.43V213.03Q188.99,227.03 202.99,227.03H207.34Q221.34,227.03 221.34,241.03V245.63"/><polygon points="214.94,244.13 221.34,256.13 227.74,244.13" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M268.4,418.57 C268.4,441.32 268.4,469.95 268.4,494.27" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M268.4,418.57 C268.4,441.32 268.4,469.95 268.4,494.27"/><polygon points="274.74,494.02 268.4,505.24 262.05,494.02" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M268.4,660.18 C268.4,671.13 268.4,683.43 268.4,695.38" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M268.4,660.18 C268.4,671.13 268.4,683.43 268.4,695.38"/><polygon points="274.74,695.2 268.4,706.43 262.05,695.2" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M268.4,794.51 C268.4,805.3 268.4,817.35 268.4,829.47" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M268.4,794.51 C268.4,805.3 268.4,817.35 268.4,829.47"/><polygon points="274.74,829.27 268.4,840.5 262.05,829.27" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#ffad79"><path d="M290.56,259.18 C298.23,243.44 306.06,225.15 310.64,208.19 320.37,172.1 323.91,131.03 325,98.81" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line return" d="M290.56,259.18 C298.23,243.44 306.06,225.15 310.64,208.19 320.37,172.1 323.91,131.03 325,98.81"/><polygon points="318.67,98.76 325.27,87.59 331.36,98.87" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#dae8fa"><rect x="149.6" y="0" width="350.24" height="82.84" rx="41.42" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><text x="324.72" y="36.76" class="inverse" font-size="23">workflow.json</text><text x="324.72" y="61.77" class="inverse detail" font-size="20">inputs + steps</text></g>
+  <g color="#8eb5ff"><rect x="29.04" y="134.07" width="256.96" height="74.12" rx="15" fill="#192e50" stroke="#466a9d" stroke-width="1.7"/><text x="157.52" y="178.39" class="main" font-size="22">validate</text></g>
+  <g color="#57e0cb"><text x="268.4" y="292.17" class="hero" font-size="26">run locally</text><text x="268.4" y="320.18" class="detail" font-size="23">shell + python steps</text><g transform="translate(157.4 338.26) scale(0.9250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="43" y="5" width="154" height="70" rx="8" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M43 24H197" stroke-opacity=".45"/><circle cx="55" cy="15" r="2.5" fill="currentColor" stroke="none"/><circle cx="64" cy="15" r="2.5" fill="currentColor" stroke="none"/><circle cx="73" cy="15" r="2.5" fill="currentColor" stroke="none"/><path d="M100 36L83 48 100 60M140 36L157 48 140 60M125 33L115 64" stroke-width="3"/></g></g></g>
+  <g color="#8eb5ff"><text x="268.4" y="551.96" class="hero" font-size="26">build</text><g transform="translate(157.4 579.94) scale(0.9250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="43" y="5" width="154" height="70" rx="8" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M43 24H197" stroke-opacity=".45"/><circle cx="55" cy="15" r="2.5" fill="currentColor" stroke="none"/><circle cx="64" cy="15" r="2.5" fill="currentColor" stroke="none"/><circle cx="73" cy="15" r="2.5" fill="currentColor" stroke="none"/><path d="M100 36L83 48 100 60M140 36L157 48 140 60M125 33L115 64" stroke-width="3"/></g></g></g>
+  <g color="#8eb5ff"><rect x="0" y="711.17" width="536.8" height="82.84" rx="15" fill="#192e50" stroke="#466a9d" stroke-width="1.7"/><text x="268.4" y="748.1" class="main" font-size="22">skill package</text><text x="268.4" y="772.11" class="detail" font-size="19">SKILL.md + scripts/ + data</text></g>
+  <g color="#dae8fa"><rect x="35.2" y="845.24" width="466.4" height="132.98" rx="66.49" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><text x="268.4" y="882.57" class="inverse" font-size="23">agent runtime</text><text x="268.4" y="907.58" class="inverse detail" font-size="20">loads by description,</text><text x="268.4" y="932.08" class="inverse detail" font-size="20">follows steps,</text><text x="268.4" y="956.58" class="inverse detail" font-size="20">handles prompt steps</text></g>
+  <g color="#8eb5ff"><rect x="275.44" y="447.69" width="119.68" height="32.7" rx="8" fill="#101b2a"/><text x="335.28" y="470.04" class="label" font-size="17.5">works</text></g>
+  <g color="#ffad79"><rect x="329.95" y="154.78" width="93.28" height="32.7" rx="8" fill="#101b2a"/><text x="376.59" y="177.13" class="label" font-size="17.5">fails</text></g>
   </g>
 </svg>
